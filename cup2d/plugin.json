@@ -2,7 +2,7 @@
     "metadata": {
         "name": "Cup2D",
         "author": "DrS",
-        "version": 1,
+        "version": 2,
         "source": "https://cup2d.com/",
         "regexp": "https?://cup2d\\.com/.+",
         "description": "Album ảnh cosplay & model",
