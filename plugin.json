@@ -64,12 +64,24 @@
     },
     {
       "name": "TruyenQQ",
-      "author": "vbook-ext",
+      "author": "DrS",
       "path": "https://raw.githubusercontent.com/NPH-DrS/vbook-ext/main/truyenqq/plugin.zip",
       "version": 1,
       "source": "https://truyenqq.com.vn/",
       "icon": "https://raw.githubusercontent.com/NPH-DrS/vbook-ext/main/truyenqq/icon.png",
       "description": "Đọc truyện tranh Manhwa, Manga, Manhua không quảng cáo tại TruyenQQ",
+      "locale": "vi_VN",
+      "tag": "",
+      "type": "comic"
+    },
+    {
+      "name": "TruyenQQKO",
+      "author": "DrS",
+      "path": "https://raw.githubusercontent.com/NPH-DrS/vbook-ext/main/truyenqqko/plugin.zip",
+      "version": 1,
+      "source": "https://truyenqqko.com/",
+      "icon": "https://raw.githubusercontent.com/NPH-DrS/vbook-ext/main/truyenqqko/icon.png",
+      "description": "Đọc truyện tranh Manhwa, Manga, Manhua tại TruyenQQ",
       "locale": "vi_VN",
       "tag": "",
       "type": "comic"

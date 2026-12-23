@@ -1,0 +1,22 @@
+{
+    "metadata": {
+        "name": "TruyenQQKO",
+        "author": "DrS",
+        "version": 1,
+        "source": "https://truyenqqko.com/",
+        "regexp": "https://truyenqqko\\.com/.+",
+        "description": "Đọc truyện tranh Manhwa, Manga, Manhua tại TruyenQQ",
+        "locale": "vi_VN",
+        "tag": "",
+        "type": "comic",
+        "language": "javascript"
+    },
+    "script": {
+        "home": "home.js",
+        "genre": "genre.js",
+        "detail": "detail.js",
+        "search": "search.js",
+        "toc": "toc.js",
+        "chap": "chap.js"
+    }
+}
