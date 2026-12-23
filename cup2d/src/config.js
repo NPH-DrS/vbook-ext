@@ -1,0 +1,1 @@
+const BASE_URL = 'https://cup2d.com/';
