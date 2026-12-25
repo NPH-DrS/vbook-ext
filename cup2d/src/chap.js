@@ -5,7 +5,6 @@ function execute(url) {
     let doc = response.html();
     let data = [];
 
-    // Ảnh được bọc trong <a href="ảnh-full">, lọc theo đuôi ảnh để loại link quảng cáo
     doc.select(".entry-content a").forEach(a => {
         let href = a.attr("href");
         if (!href || href.indexOf("http") !== 0) return;
@@ -16,12 +15,10 @@ function execute(url) {
     });
 
     if (data.length === 0) {
-        // Dự phòng: lấy từ ảnh lazy-load
         doc.select(".entry-content img").forEach(img => {
             let src = img.attr("data-lazy-src");
             if (!src || src.indexOf("http") !== 0) src = img.attr("src");
             if (!src || src.indexOf("http") !== 0) return;
-            // Nâng độ phân giải ảnh blogger /s320/ -> /s2048/
             src = src.replace("/s320/", "/s2048/");
             data.push(src);
         });

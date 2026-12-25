@@ -1,23 +1,41 @@
 load('config.js');
 function execute() {
     let genres = [];
+    let targetKeys = [
+        "coser+vietnamese",
+        "k-model",
+        "c-model",
+    ];
 
-    // Lấy danh sách coser con trong mục "Vietnamese" của menu Coser
-    // (menu có trên mọi trang; scrape từ trang chủ để tránh phải fetch URL chứa dấu '+')
     let response = fetch(BASE_URL);
     if (response.ok) {
         let doc = response.html();
         doc.select("li").forEach(li => {
-            if (genres.length > 0) return;
-            // li "Vietnamese": chứa đúng 1 link coser+vietnamese và chỉ có 1 submenu riêng
-            // (loại li "Coser" cha vì nó chứa submenu của tất cả các ethnicity con)
-            if (li.select("a[href*='coser+vietnamese']").size() !== 1) return;
             if (li.select("ul.sub-menu").size() !== 1) return;
+
+            let matchedLinks = targetKeys
+                .map(key => li.select(`a[href*='${key}']`))
+                .filter(els => els.size() === 1);
+
+            if (matchedLinks.length !== 1) return;
+
+            let parentLink = matchedLinks[0].first();
+            let parentTitle = parentLink.text().trim();
+            let parentHref = parentLink.attr("href");
+
+            if (parentTitle) {
+                genres.push({
+                    title: `### ${parentTitle} ###`,
+                    input: parentHref || "",
+                    script: "gen.js"
+                });
+            }
+
             li.select("ul.sub-menu li a").forEach(sub => {
                 let href = sub.attr("href");
                 let name = sub.text().trim();
                 if (!href || !name) return;
-                genres.push({title: name, input: href, script: "gen.js"});
+                genres.push({ title: name, input: href, script: "gen.js" });
             });
         });
     }
