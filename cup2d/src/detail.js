@@ -10,14 +10,13 @@ function execute(url) {
     if (authorEl && authorEl.text().trim()) author = authorEl.text().trim();
 
     let genres = [];
-    // Tags của album (Booty, Coser, tên coser...)
     doc.select(".gridshow-tags-links a").forEach(a => {
         let href = a.attr("href");
         let name = a.text().trim();
         if (!href || !name) return;
         genres.push({title: name, input: href, script: "gen.js"});
     });
-    // Chuyên mục (Vietnamese, Korean...)
+
     doc.select(".gridshow-entry-meta-single-cats a").forEach(a => {
         let href = a.attr("href");
         let name = a.text().trim();
@@ -25,7 +24,6 @@ function execute(url) {
         genres.push({title: name, input: href, script: "gen.js"});
     });
 
-    // Cover: ảnh đầu tiên của album (ảnh thật nằm ở data-lazy-src)
     let cover = "";
     let imgEl = doc.select(".entry-content img").first();
     if (imgEl) {
